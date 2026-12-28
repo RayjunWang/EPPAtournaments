@@ -29,13 +29,13 @@ Install [elan](https://github.com/leanprover/elan) and Git. From the repository 
 sh verify.sh
 ```
 
-The first run fetches the pinned dependencies and the Mathlib cache. The script builds the project, checks the expanded statement and verifies the transitive axiom report. To also replay the proof in a fresh Lean kernel, run
+The first run fetches the pinned dependencies and requests cached builds only for the imported Mathlib modules and their dependencies. The script builds the project, checks the expanded statement and verifies the transitive axiom report. To also replay the proof in a fresh Lean kernel, run
 
 ```sh
 sh verify.sh --fresh
 ```
 
-The corresponding Lake commands are
+You can also run the checks manually. The first command below fetches the full Mathlib cache.
 
 ```sh
 lake exe cache get

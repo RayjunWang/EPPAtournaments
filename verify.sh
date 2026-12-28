@@ -7,8 +7,13 @@ case "${1-}" in
   *) echo 'Usage: sh verify.sh [--fresh]' >&2; exit 2 ;;
 esac
 
-if [ ! -d .lake/packages/mathlib ]; then
-  lake exe cache get
+# Ask Mathlib for the transitive dependencies of the imports used here.
+# Run again after an interrupted first build.
+if [ ! -d .lake/packages/mathlib ] || [ ! -f .lake/build/lib/lean/EPPATournaments.olean ]; then
+  export MATHLIB_NO_CACHE_ON_UPDATE=1
+  awk '$1 == "import" && $2 ~ /^Mathlib\.[A-Za-z0-9_.]+$/ {print $2}' \
+    EPPATournaments.lean EPPATournaments/*.lean Definitions/*.lean |
+    sort -u | xargs lake exe cache get
 fi
 
 expected=0df444a360eaa60ab8c11dca51a86af692955474
