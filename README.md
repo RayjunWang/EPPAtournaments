@@ -10,10 +10,10 @@ $$
 
 as automorphisms of the entire tournament $C$.
 
-| Result | Lean statement | Proof |
-| --- | --- | --- |
-| Ordinary EPPA | [finite_tournament_eppa](EPPATournaments.lean#L11) | [Proof guide](docs/Proof.md) · [Lean source](EPPATournaments/Solution.lean) |
-| Coherent EPPA | [finite_tournament_coherent_eppa](EPPATournaments.lean#L19) | [Proof guide](docs/Coherent.md) · [Lean source](EPPATournaments/Coherent.lean) |
+| Result | Lean statement | Proof | Prove2Me |
+| --- | --- | --- | --- |
+| Ordinary EPPA | [finite_tournament_eppa](EPPATournaments.lean#L11) | [Proof guide](docs/Proof.md) · [Lean source](EPPATournaments/Solution.lean) | [Accepted](https://prove2.me/theorems/41f0bffb-535d-5f12-bfec-3b2a4daeb99b) |
+| Coherent EPPA | [finite_tournament_coherent_eppa](EPPATournaments.lean#L19) | [Proof guide](docs/Coherent.md) · [Lean source](EPPATournaments/Coherent.lean) | [Accepted](https://prove2.me/theorems/9193fa68-ab80-5c71-840c-94a5a7261af0) |
 
 The two proofs share the same pinned Mathlib environment. The [offline guide to ordinary EPPA](docs/Proof.html) also links each step to the Lean source.
 
@@ -101,7 +101,13 @@ The problem is stated in [Etedadialiabadi and Gao, *Extension properties for par
 
 Prove2Me accepted the [direct Lean proof](https://prove2.me/theorems/41f0bffb-535d-5f12-bfec-3b2a4daeb99b) on 28 December 2026. [`EPPATournaments/Solution.lean`](EPPATournaments/Solution.lean) is byte-for-byte identical to the accepted file. [`EPPATournaments.lean`](EPPATournaments.lean) exposes it under the published theorem name, using the included [tournament definitions](Definitions/Def_TournamentEPPA_Basics.lean). The [verification record](docs/submission.json) gives the submission ID and source digest.
 
-The coherence condition follows [Siniora and Solecki, Definitions 1.2–1.3](https://e.math.cornell.edu/people/ssolecki/papers/SinioraSolecki.pdf#page=2). The coherent proof builds on the ordinary theorem in this repository.
+The coherence condition follows [Siniora and Solecki, Definitions 1.2–1.3](https://e.math.cornell.edu/people/ssolecki/papers/SinioraSolecki.pdf#page=2). Prove2Me also accepted the [coherent theorem](https://prove2.me/theorems/9193fa68-ab80-5c71-840c-94a5a7261af0) on 28 December 2026. Its [receipt](docs/coherent-submission.json) records the proved ordinary theorem as a dependency. To reproduce the exact accepted coherent file for the Prove2Me environment, run
+
+```sh
+python3 verification/prove2me.py > solution.lean
+```
+
+The generated file uses the platform module for the proved ordinary theorem. The regular repository build uses the included ordinary proof and needs no generated file.
 
 The verification concerns the formal finite theorems. Independent mathematical review is a separate process.
 
