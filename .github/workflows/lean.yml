@@ -1,0 +1,40 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build and replay the proof
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      # Let verify.sh select the required Mathlib modules and run the same checks as locally.
+      - name: Set up the pinned Lean toolchain
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          auto-config: false
+          use-mathlib-cache: false
+          use-github-cache: false
+
+      - name: Build, check the theorem and its axioms, and replay in a fresh kernel
+        run: sh verify.sh --fresh
+
+      - name: Ensure the build preserved the dependency pins
+        run: git diff --exit-code -- lean-toolchain lake-manifest.json

@@ -1,5 +1,7 @@
 # Extending partial automorphisms of tournaments
 
+[![Lean verification](https://github.com/RayjunWang/EPPAtournaments/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/RayjunWang/EPPAtournaments/actions/workflows/lean.yml)
+
 **Every finite tournament has a finite induced extension in which all its partial automorphisms extend to automorphisms.** The same extension and embedding work for every partial map. This is the extension property for partial automorphisms (EPPA) for finite tournaments.
 
 [Theorem in Lean](EPPATournaments.lean) · [Proof guide](docs/Proof.md) · [Accepted proof](EPPATournaments/Solution.lean) · [Prove2Me](https://prove2.me/theorems/41f0bffb-535d-5f12-bfec-3b2a4daeb99b)
@@ -34,6 +36,8 @@ The first run fetches the pinned dependencies and requests cached builds only fo
 ```sh
 sh verify.sh --fresh
 ```
+
+The [GitHub Actions workflow](.github/workflows/lean.yml) runs `sh verify.sh --fresh` on pushes, pull requests, and manual runs. It also checks that the build leaves the dependency pins unchanged.
 
 You can also run the checks manually. The first command below fetches the full Mathlib cache.
 
