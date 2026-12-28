@@ -80,3 +80,7 @@ The problem is stated in [Etedadialiabadi and Gao, *Extension properties for par
 Prove2Me accepted the [direct Lean proof](https://prove2.me/theorems/41f0bffb-535d-5f12-bfec-3b2a4daeb99b) on 28 December 2026. [`EPPATournaments/Solution.lean`](EPPATournaments/Solution.lean) is byte-for-byte identical to the accepted file. [`EPPATournaments.lean`](EPPATournaments.lean) exposes it under the published theorem name, using the included [tournament definitions](Definitions/Def_TournamentEPPA_Basics.lean). The [verification record](docs/submission.json) gives the submission ID and source digest.
 
 The verification concerns the formal finite theorem. Independent mathematical review is a separate process.
+
+## License
+
+This project is licensed under the [Apache License 2.0](LICENSE).
